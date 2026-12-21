@@ -151,8 +151,8 @@ func _physics_process(delta: float) -> void:
 		pixel_snap_offset_updated.emit(Vector2.ZERO)
 
 
-func set_pixel_scale(scale: int) -> void:
-	pixel_scale_factor = maxi(scale, 1)
+func set_pixel_scale(p_scale: int) -> void:
+	pixel_scale_factor = maxi(p_scale, 1)
 
 
 func add_trauma(amount: float) -> void:

@@ -106,22 +106,24 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key_ev := event as InputEventKey
-		if key_ev.keycode == KEY_ESCAPE:
+		if key_ev.keycode == KEY_ESCAPE or key_ev.keycode == KEY_P:
 			if tech_test_hud and tech_test_hud.is_preset_picker_visible():
-				tech_test_hud.toggle_preset_picker()
-			elif game_menu and not game_menu.is_title_visible():
+				if key_ev.keycode == KEY_ESCAPE:
+					tech_test_hud.toggle_preset_picker()
+			elif game_menu and not game_menu.is_title_visible() and not game_menu.is_story_visible() and not game_menu.is_victory_visible():
 				game_menu.toggle_pause()
 			get_viewport().set_input_as_handled()
-		elif key_ev.keycode == KEY_F2 and artistic_stack:
-			artistic_stack.cycle_tonemapper_preset()
-		elif key_ev.keycode == KEY_F3 and artistic_stack:
-			artistic_stack.cycle_onebit_preset()
-		elif key_ev.keycode == KEY_F4 and tech_test_hud:
-			tech_test_hud.toggle_preset_picker()
-		elif key_ev.keycode == KEY_F5 and artistic_stack:
-			artistic_stack.cycle_propixelizer_preset()
-		elif key_ev.keycode == KEY_F6 and tech_test_hud:
-			tech_test_hud.toggle_debug_bar()
+		elif OS.is_debug_build():
+			if key_ev.keycode == KEY_F2 and artistic_stack:
+				artistic_stack.cycle_tonemapper_preset()
+			elif key_ev.keycode == KEY_F3 and artistic_stack:
+				artistic_stack.cycle_onebit_preset()
+			elif key_ev.keycode == KEY_F4 and tech_test_hud:
+				tech_test_hud.toggle_preset_picker()
+			elif key_ev.keycode == KEY_F5 and artistic_stack:
+				artistic_stack.cycle_propixelizer_preset()
+			elif key_ev.keycode == KEY_F6 and tech_test_hud:
+				tech_test_hud.toggle_debug_bar()
 
 
 func _process(_delta: float) -> void:

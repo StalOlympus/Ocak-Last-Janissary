@@ -113,7 +113,7 @@ func _build_footer() -> void:
 	_footer = Label.new(); _footer.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_footer.offset_top = -31.0; _footer.offset_bottom = -8.0; _footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	OttomanUIStyle.style_label(_footer, 10, OttomanUIStyle.MUTED, &"medium", 1)
-	_footer.text = "↑/↓ Navigate   •   ENTER Select   •   ESC Pause"; add_child(_footer)
+	_footer.text = "↑/↓ Navigate   •   ENTER Select   •   ESC / P Pause"; add_child(_footer)
 
 
 func _add_hairline(preset: Control.LayoutPreset, top_y: float, bot_y: float) -> void:

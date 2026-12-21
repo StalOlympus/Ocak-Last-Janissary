@@ -19,7 +19,7 @@ const CONTROL_PAIRS: Array[Array] = [
 	["Siper Parry", "RMB / K"],
 	["Cyber-Musket", "E / L (50%+)"],
 	["Flask (×2)", "Q"],
-	["HUD / Pause", "F1 / ESC"],
+	["HUD / Pause", "F1 / ESC / P"],
 ]
 
 var _hdr_lbl: Label
