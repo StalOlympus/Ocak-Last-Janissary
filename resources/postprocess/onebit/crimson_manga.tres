@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ArtisticOneBitProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/postprocess/artistic_onebit_profile.gd" id="1_kxaxy"]
+
+[sub_resource type="Gradient" id="Gradient_brrj6"]
+offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
+colors = PackedColorArray(0.043137256, 0.03529412, 0.078431375, 1, 0.8784314, 0.11764706, 0.28235295, 1, 1, 0.61960787, 0.26666668, 1, 1, 0.99215686, 0.9607843, 1)
+
+[resource]
+script = ExtResource("1_kxaxy")
+preset_name = "Crimson Manga"
+intensity = 1.0
+edges = 1.05
+noise_strength = 0.34
+color_mode = 1
+gradient = SubResource("Gradient_brrj6")

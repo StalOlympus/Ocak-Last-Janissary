@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ArtisticTonemapperProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/postprocess/artistic_tonemapper_profile.gd" id="1_f26ch"]
+
+[resource]
+script = ExtResource("1_f26ch")
+preset_name = "Oklab Perceptual"
+tonemapper_operator = 24
+exposure = 0.1
+vibrance = 0.16
+contrast = 1.04
+toe_strength = 0.06
+gamma = 1.01

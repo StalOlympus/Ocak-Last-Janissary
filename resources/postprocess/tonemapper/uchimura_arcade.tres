@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ArtisticTonemapperProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/postprocess/artistic_tonemapper_profile.gd" id="1_1hp1a"]
+
+[resource]
+script = ExtResource("1_1hp1a")
+preset_name = "Uchimura Arcade"
+tonemapper_operator = 18
+exposure = 0.06
+vibrance = 0.18
+contrast = 1.1
+contrast_midpoint = 0.21
+toe_strength = 0.02
+shoulder_strength = 0.1
+highlight_tint = Color(1, 0.86, 0.58, 0.16)
+shadow_tint = Color(0.28, 0.42, 0.78, 0.16)
+advanced_vibrance = 0.12
+vibrance_protect = 0.35

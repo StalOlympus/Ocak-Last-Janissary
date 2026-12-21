@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/nizam_drone.gd" id="1_drone"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/enemy_gozcu_drone.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="3_health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox_component.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://scripts/core/cel_material_applier.gd" id="5_cel"]
+[ext_resource type="Script" path="res://scripts/components/enemy_bars_component.gd" id="6_bars"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hurt"]
+radius = 0.52
+
+[sub_resource type="StandardMaterial3D" id="Mat_laser"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.0941176, 0.839216, 0.815686, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_laser"]
+material = SubResource("Mat_laser")
+size = Vector3(1, 0.035, 0.035)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hp_bg"]
+shading_mode = 0
+albedo_color = Color(0.0509804, 0.0627451, 0.129412, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hp_bg"]
+material = SubResource("Mat_hp_bg")
+size = Vector3(0.76, 0.08, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hp_fill"]
+shading_mode = 0
+albedo_color = Color(0.721569, 0.113725, 0.227451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hp_fill"]
+material = SubResource("Mat_hp_fill")
+size = Vector3(0.7, 0.05, 0.06)
+
+[node name="GozcuDrone" type="Node3D"]
+script = ExtResource("1_drone")
+aim_duration = 0.8
+fire_cooldown = 1.9
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_health")
+max_hp = 35
+max_posture = 20
+
+[node name="HurtboxComponent" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+health_path = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxComponent"]
+shape = SubResource("SphereShape3D_hurt")
+
+[node name="BodyPivot" type="Node3D" parent="."]
+
+[node name="DroneModel" parent="BodyPivot" instance=ExtResource("2_model")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0)
+
+[node name="LaserSight" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("BoxMesh_laser")
+
+[node name="HPBar" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0.2)
+script = ExtResource("6_bars")
+half_width = 0.35
+
+[node name="BG" type="MeshInstance3D" parent="HPBar"]
+mesh = SubResource("BoxMesh_hp_bg")
+
+[node name="Fill" type="MeshInstance3D" parent="HPBar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+mesh = SubResource("BoxMesh_hp_fill")
+
+[node name="CelMaterialApplier" type="Node" parent="."]
+script = ExtResource("5_cel")
+target_root = NodePath("../BodyPivot")
+apply_outline = true
+outline_px = 0.85
+ambient_floor = 0.28
+shadow_lift = 0.04
+rim_strength = 0.55
+albedo_darken = 1.04
+specular_strength = 0.25
+rim_color = Color(0.094, 0.839, 0.816, 1)
+ambient_rim_strength = 0.22
+light_wrap = 0.55

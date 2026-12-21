@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ArtisticTonemapperProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/postprocess/artistic_tonemapper_profile.gd" id="1_pl6mb"]
+
+[resource]
+script = ExtResource("1_pl6mb")
+preset_name = "Neo-Ottoman AgX"
+exposure = 0.06
+temperature = -0.04
+vibrance = 0.18
+contrast = 1.06
+contrast_midpoint = 0.22
+lift = Color(0.95, 0.97, 1.03, 1)
+lift_bright = 0.97
+gain = Color(1.05, 1, 0.92, 1)
+gain_bright = 1.02
+toe_strength = 0.04
+shoulder_strength = 0.12
+highlight_tint = Color(1, 0.84, 0.54, 0.2)
+shadow_tint = Color(0.14, 0.22, 0.48, 0.18)
+split_balance = 0.08
+advanced_vibrance = 0.14
+vibrance_protect = 0.45
+vibrance_warmth = 0.12
+vibrance_coolness = 0.16

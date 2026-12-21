@@ -1,0 +1,646 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://c0o4rijbkcdd6" path="res://assets/models/environment/kapalicarsi_env.glb" id="1_env"]
+[ext_resource type="PackedScene" uid="uid://daw1vg80t8jdi" path="res://assets/models/environment/kapalicarsi_props.glb" id="2_props"]
+[ext_resource type="Script" path="res://scripts/core/cel_material_applier.gd" id="3_cel"]
+[ext_resource type="Script" path="res://scripts/components/lantern_flicker_component.gd" id="4_flicker"]
+[ext_resource type="Script" path="res://scripts/environment/bazaar_rain_component.gd" id="5_rain"]
+[ext_resource type="PackedScene" uid="uid://ddyol5f8cxmmr" path="res://scenes/player/bolukbasi.tscn" id="6_player"]
+[ext_resource type="Script" path="res://scripts/components/camera_rig_component.gd" id="7_camrig"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/turncoat_janissary.tscn" id="8_boss"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/nizam_swordsman.tscn" id="9_swordsman"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kalkan_warden.tscn" id="10_warden"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/gozcu_drone.tscn" id="11_drone"]
+[ext_resource type="Script" path="res://scripts/environment/rain_ambience_player.gd" id="12_rain_sfx"]
+[ext_resource type="Script" path="res://scripts/stages/chapter_controller.gd" id="13_chapter"]
+[ext_resource type="Script" path="res://scripts/components/enemy_coordinator_component.gd" id="14_coord"]
+[ext_resource type="Script" path="res://scripts/environment/evident_light_glow_component.gd" id="15_light_glow"]
+[ext_resource type="Texture2D" path="res://assets/textures/skyboxes/sky_kapalicarsi_storm.png" id="16_sky_storm"]
+[ext_resource type="Script" path="res://scripts/environment/storm_atmosphere_component.gd" id="17_storm_atmo"]
+[ext_resource type="Script" path="res://scripts/vfx/stylized_fire_emitter.gd" id="18_kazan_fire"]
+[ext_resource type="Script" path="res://scripts/environment/energy_barrier_gate.gd" id="19_gate"]
+[ext_resource type="Script" path="res://scripts/environment/ocak_shrine_checkpoint.gd" id="20_shrine"]
+[ext_resource type="Script" path="res://scripts/stages/encounter_zone.gd" id="21_zone"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_bazaar"]
+panorama = ExtResource("16_sky_storm")
+filter = true
+
+[sub_resource type="Sky" id="Sky_bazaar"]
+sky_material = SubResource("PanoramaSkyMaterial_bazaar")
+
+[sub_resource type="Environment" id="Environment_bazaar"]
+background_mode = 2
+background_energy_multiplier = 0.45
+sky = SubResource("Sky_bazaar")
+ambient_light_source = 2
+ambient_light_color = Color(0.08, 0.14, 0.3, 1)
+ambient_light_energy = 0.12
+reflected_light_source = 1
+tonemap_white = 2.2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.012, 0.022, 0.058, 1)
+fog_density = 0.44
+fog_sky_affect = 0.25
+fog_depth_curve = 1.15
+fog_depth_begin = 11.5
+fog_depth_end = 22.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(60, 1, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(0.6, 8, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_catwalk_bay"]
+size = Vector3(12.6, 0.06, 2.5)
+
+[node name="Chapter01Kapalicarsi" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_bazaar")
+
+[node name="Light_MoonKey" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.927184, 0.240792, -0.286965, 0, 0.766044, 0.642788, 0.374607, -0.595982, 0.710264, 0, 6, 4)
+light_color = Color(0.58, 0.78, 1, 1)
+light_energy = 0.48
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 1.0
+shadow_opacity = 0.82
+directional_shadow_mode = 0
+directional_shadow_max_distance = 36.0
+
+[node name="Light_BazaarFill" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.939693, -0.0885213, 0.330366, 0, 0.965926, 0.258819, -0.34202, -0.24321, 0.907673, 0, 4, 5)
+light_color = Color(1, 0.84, 0.62, 1)
+light_energy = 0.1
+
+[node name="Light_TurquoiseRim" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.86824, -0.11946, -0.48154, 0, 0.97058, -0.24077, 0.49614, 0.20905, 0.8427, -4, 1.5, 5)
+light_color = Color(0.28, 0.46, 0.92, 1)
+light_energy = 0.06
+
+[node name="EnvironmentGroup" type="Node3D" parent="."]
+
+[node name="BayLeft_Env" parent="EnvironmentGroup" instance=ExtResource("1_env")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4, 0, 0)
+
+[node name="BayLeft_Props" parent="EnvironmentGroup" instance=ExtResource("2_props")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4, 0, 0)
+
+[node name="Bay0_Env" parent="EnvironmentGroup" instance=ExtResource("1_env")]
+
+[node name="Bay0_Props" parent="EnvironmentGroup" instance=ExtResource("2_props")]
+
+[node name="Bay1_Env" parent="EnvironmentGroup" instance=ExtResource("1_env")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0, 0)
+
+[node name="Bay1_Props" parent="EnvironmentGroup" instance=ExtResource("2_props")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0, 0)
+
+[node name="Bay2_Env" parent="EnvironmentGroup" instance=ExtResource("1_env")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.8, 0, 0)
+
+[node name="Bay2_Props" parent="EnvironmentGroup" instance=ExtResource("2_props")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.8, 0, 0)
+
+[node name="Bay3_Env" parent="EnvironmentGroup" instance=ExtResource("1_env")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.2, 0, 0)
+
+[node name="Bay3_Props" parent="EnvironmentGroup" instance=ExtResource("2_props")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.2, 0, 0)
+
+[node name="EnvCelApplier" type="Node" parent="EnvironmentGroup"]
+script = ExtResource("3_cel")
+target_root = NodePath("..")
+shadow_tint = Color(0.12, 0.19, 0.42, 1)
+ambient_floor = 0.22
+shadow_lift = 0.08
+albedo_light_lift = 0.9
+rim_strength = 0.0
+albedo_darken = 0.64
+albedo_desaturate = 0.2
+specular_strength = 0.0
+rim_color = Color(0.24, 0.34, 0.62, 1)
+max_emission_energy = 1.85
+
+[node name="Collision" type="Node3D" parent="."]
+
+[node name="MarbleFloorBody" type="StaticBody3D" parent="Collision"]
+collision_mask = 0
+
+[node name="FloorShape" type="CollisionShape3D" parent="Collision/MarbleFloorBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.6, -0.5, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="WallLeft" type="CollisionShape3D" parent="Collision/MarbleFloorBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 3, 0)
+shape = SubResource("BoxShape3D_wall")
+
+[node name="WallRight" type="CollisionShape3D" parent="Collision/MarbleFloorBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.4, 3, 0)
+shape = SubResource("BoxShape3D_wall")
+
+[node name="CatwalkBody" type="StaticBody3D" parent="Collision"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CatwalkBay0" type="CollisionShape3D" parent="Collision/CatwalkBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.065, 0)
+shape = SubResource("BoxShape3D_catwalk_bay")
+
+[node name="CatwalkBay1" type="CollisionShape3D" parent="Collision/CatwalkBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 2.065, 0)
+shape = SubResource("BoxShape3D_catwalk_bay")
+
+[node name="CatwalkBay2" type="CollisionShape3D" parent="Collision/CatwalkBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.8, 2.065, 0)
+shape = SubResource("BoxShape3D_catwalk_bay")
+
+[node name="CatwalkBay3" type="CollisionShape3D" parent="Collision/CatwalkBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.2, 2.065, 0)
+shape = SubResource("BoxShape3D_catwalk_bay")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="BayLeft_WarmSpot" type="SpotLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, -9.6, 4.2, 1.4)
+light_color = Color(1, 0.72, 0.36, 1)
+light_energy = 2.4
+spot_range = 10.5
+spot_angle = 54.0
+
+[node name="Bay0_LanternL" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 3.35, -0.66)
+light_color = Color(1, 0.7, 0.3, 1)
+light_energy = 2.8
+omni_range = 4.6
+omni_attenuation = 1.55
+
+[node name="Flicker" type="Node" parent="Lighting/Bay0_LanternL"]
+script = ExtResource("4_flicker")
+
+[node name="Glow" type="Node3D" parent="Lighting/Bay0_LanternL"]
+script = ExtResource("15_light_glow")
+glow_color = Color(1, 0.66, 0.24, 1)
+core_color = Color(1, 0.95, 0.78, 1)
+halo_size = 0.74
+halo_intensity = 0.32
+halo_z_offset = -0.08
+spawn_cone = false
+spawn_floor_pool = false
+core_bulb_size = 0.0
+
+[node name="SpotBeam" type="SpotLight3D" parent="Lighting/Bay0_LanternL"]
+transform = Transform3D(1, 0, 0, 0, 0.139173, 0.990268, 0, -0.990268, 0.139173, 0, -1.5, 0.15)
+light_color = Color(1, 0.72, 0.34, 1)
+light_energy = 4.4
+spot_range = 5.4
+spot_attenuation = 1.35
+spot_angle = 48.0
+
+[node name="Bay0_LanternR" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 3.35, -0.66)
+light_color = Color(1, 0.7, 0.3, 1)
+light_energy = 2.8
+omni_range = 4.6
+omni_attenuation = 1.55
+
+[node name="Flicker" type="Node" parent="Lighting/Bay0_LanternR"]
+script = ExtResource("4_flicker")
+phase_offset = 1.8
+
+[node name="Glow" type="Node3D" parent="Lighting/Bay0_LanternR"]
+script = ExtResource("15_light_glow")
+glow_color = Color(1, 0.66, 0.24, 1)
+core_color = Color(1, 0.95, 0.78, 1)
+halo_size = 0.74
+halo_intensity = 0.32
+halo_z_offset = -0.08
+spawn_cone = false
+spawn_floor_pool = false
+core_bulb_size = 0.0
+
+[node name="SpotBeam" type="SpotLight3D" parent="Lighting/Bay0_LanternR"]
+transform = Transform3D(1, 0, 0, 0, 0.139173, 0.990268, 0, -0.990268, 0.139173, 0, -1.5, 0.15)
+light_color = Color(1, 0.72, 0.34, 1)
+light_energy = 4.4
+spot_range = 5.4
+spot_attenuation = 1.35
+spot_angle = 48.0
+
+[node name="Bay0_ArchMoon" type="SpotLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 0.104528, 0.994522, 0, -0.994522, 0.104528, 0, 1.9, -0.25)
+light_color = Color(0.38, 0.74, 1, 1)
+light_energy = 3.0
+spot_range = 4.2
+spot_attenuation = 1.25
+spot_angle = 46.0
+
+[node name="Bay0_KazanLight" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0.68, 0.42)
+light_color = Color(1, 0.5, 0.14, 1)
+light_energy = 2.6
+omni_range = 3.4
+omni_attenuation = 1.65
+
+[node name="Flicker" type="Node" parent="Lighting/Bay0_KazanLight"]
+script = ExtResource("4_flicker")
+flicker_amplitude = 0.18
+flicker_speed = 7.2
+phase_offset = 0.7
+
+[node name="Bay1_LanternL" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 3.35, -0.66)
+light_color = Color(1, 0.7, 0.3, 1)
+light_energy = 2.8
+omni_range = 4.6
+omni_attenuation = 1.55
+
+[node name="Flicker" type="Node" parent="Lighting/Bay1_LanternL"]
+script = ExtResource("4_flicker")
+phase_offset = 2.4
+
+[node name="Glow" type="Node3D" parent="Lighting/Bay1_LanternL"]
+script = ExtResource("15_light_glow")
+glow_color = Color(1, 0.66, 0.24, 1)
+core_color = Color(1, 0.95, 0.78, 1)
+halo_size = 0.74
+halo_intensity = 0.32
+halo_z_offset = -0.08
+spawn_cone = false
+spawn_floor_pool = false
+core_bulb_size = 0.0
+
+[node name="SpotBeam" type="SpotLight3D" parent="Lighting/Bay1_LanternL"]
+transform = Transform3D(1, 0, 0, 0, 0.139173, 0.990268, 0, -0.990268, 0.139173, 0, -1.5, 0.15)
+light_color = Color(1, 0.72, 0.34, 1)
+light_energy = 4.4
+spot_range = 5.4
+spot_attenuation = 1.35
+spot_angle = 48.0
+
+[node name="Bay1_LanternR" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.0, 3.35, -0.66)
+light_color = Color(1, 0.7, 0.3, 1)
+light_energy = 2.8
+omni_range = 4.6
+omni_attenuation = 1.55
+
+[node name="Flicker" type="Node" parent="Lighting/Bay1_LanternR"]
+script = ExtResource("4_flicker")
+phase_offset = 3.9
+
+[node name="Glow" type="Node3D" parent="Lighting/Bay1_LanternR"]
+script = ExtResource("15_light_glow")
+glow_color = Color(1, 0.66, 0.24, 1)
+core_color = Color(1, 0.95, 0.78, 1)
+halo_size = 0.74
+halo_intensity = 0.32
+halo_z_offset = -0.08
+spawn_cone = false
+spawn_floor_pool = false
+core_bulb_size = 0.0
+
+[node name="SpotBeam" type="SpotLight3D" parent="Lighting/Bay1_LanternR"]
+transform = Transform3D(1, 0, 0, 0, 0.139173, 0.990268, 0, -0.990268, 0.139173, 0, -1.5, 0.15)
+light_color = Color(1, 0.72, 0.34, 1)
+light_energy = 4.4
+spot_range = 5.4
+spot_attenuation = 1.35
+spot_angle = 48.0
+
+[node name="Bay1_ArchMoon" type="SpotLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 0.104528, 0.994522, 0, -0.994522, 0.104528, 14.4, 1.9, -0.25)
+light_color = Color(0.38, 0.74, 1, 1)
+light_energy = 3.0
+spot_range = 4.2
+spot_attenuation = 1.25
+spot_angle = 46.0
+
+[node name="Bay2_LanternL" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.2, 3.35, -0.66)
+light_color = Color(1, 0.7, 0.3, 1)
+light_energy = 2.8
+omni_range = 4.6
+omni_attenuation = 1.55
+
+[node name="Flicker" type="Node" parent="Lighting/Bay2_LanternL"]
+script = ExtResource("4_flicker")
+phase_offset = 0.9
+
+[node name="Glow" type="Node3D" parent="Lighting/Bay2_LanternL"]
+script = ExtResource("15_light_glow")
+glow_color = Color(1, 0.66, 0.24, 1)
+core_color = Color(1, 0.95, 0.78, 1)
+halo_size = 0.74
+halo_intensity = 0.32
+halo_z_offset = -0.08
+spawn_cone = false
+spawn_floor_pool = false
+core_bulb_size = 0.0
+
+[node name="SpotBeam" type="SpotLight3D" parent="Lighting/Bay2_LanternL"]
+transform = Transform3D(1, 0, 0, 0, 0.139173, 0.990268, 0, -0.990268, 0.139173, 0, -1.5, 0.15)
+light_color = Color(1, 0.72, 0.34, 1)
+light_energy = 4.4
+spot_range = 5.4
+spot_attenuation = 1.35
+spot_angle = 48.0
+
+[node name="Bay2_LanternR" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.4, 3.35, -0.66)
+light_color = Color(1, 0.7, 0.3, 1)
+light_energy = 2.8
+omni_range = 4.6
+omni_attenuation = 1.55
+
+[node name="Flicker" type="Node" parent="Lighting/Bay2_LanternR"]
+script = ExtResource("4_flicker")
+phase_offset = 4.6
+
+[node name="Glow" type="Node3D" parent="Lighting/Bay2_LanternR"]
+script = ExtResource("15_light_glow")
+glow_color = Color(1, 0.66, 0.24, 1)
+core_color = Color(1, 0.95, 0.78, 1)
+halo_size = 0.74
+halo_intensity = 0.32
+halo_z_offset = -0.08
+spawn_cone = false
+spawn_floor_pool = false
+core_bulb_size = 0.0
+
+[node name="SpotBeam" type="SpotLight3D" parent="Lighting/Bay2_LanternR"]
+transform = Transform3D(1, 0, 0, 0, 0.139173, 0.990268, 0, -0.990268, 0.139173, 0, -1.5, 0.15)
+light_color = Color(1, 0.72, 0.34, 1)
+light_energy = 4.4
+spot_range = 5.4
+spot_attenuation = 1.35
+spot_angle = 48.0
+
+[node name="Bay2_ArchMoon" type="SpotLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 0.104528, 0.994522, 0, -0.994522, 0.104528, 28.8, 1.9, -0.25)
+light_color = Color(0.38, 0.74, 1, 1)
+light_energy = 3.0
+spot_range = 4.2
+spot_attenuation = 1.25
+spot_angle = 46.0
+
+[node name="Bay3_LanternL" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.6, 3.35, -0.66)
+light_color = Color(1, 0.7, 0.3, 1)
+light_energy = 2.8
+omni_range = 4.6
+omni_attenuation = 1.55
+
+[node name="Flicker" type="Node" parent="Lighting/Bay3_LanternL"]
+script = ExtResource("4_flicker")
+phase_offset = 1.2
+
+[node name="Glow" type="Node3D" parent="Lighting/Bay3_LanternL"]
+script = ExtResource("15_light_glow")
+glow_color = Color(1, 0.66, 0.24, 1)
+core_color = Color(1, 0.95, 0.78, 1)
+halo_size = 0.74
+halo_intensity = 0.32
+halo_z_offset = -0.08
+spawn_cone = false
+spawn_floor_pool = false
+core_bulb_size = 0.0
+
+[node name="SpotBeam" type="SpotLight3D" parent="Lighting/Bay3_LanternL"]
+transform = Transform3D(1, 0, 0, 0, 0.139173, 0.990268, 0, -0.990268, 0.139173, 0, -1.5, 0.15)
+light_color = Color(1, 0.72, 0.34, 1)
+light_energy = 4.4
+spot_range = 5.4
+spot_attenuation = 1.35
+spot_angle = 48.0
+
+[node name="Bay3_LanternR" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.8, 3.35, -0.66)
+light_color = Color(1, 0.7, 0.3, 1)
+light_energy = 2.8
+omni_range = 4.6
+omni_attenuation = 1.55
+
+[node name="Flicker" type="Node" parent="Lighting/Bay3_LanternR"]
+script = ExtResource("4_flicker")
+phase_offset = 5.1
+
+[node name="Glow" type="Node3D" parent="Lighting/Bay3_LanternR"]
+script = ExtResource("15_light_glow")
+glow_color = Color(1, 0.66, 0.24, 1)
+core_color = Color(1, 0.95, 0.78, 1)
+halo_size = 0.74
+halo_intensity = 0.32
+halo_z_offset = -0.08
+spawn_cone = false
+spawn_floor_pool = false
+core_bulb_size = 0.0
+
+[node name="SpotBeam" type="SpotLight3D" parent="Lighting/Bay3_LanternR"]
+transform = Transform3D(1, 0, 0, 0, 0.139173, 0.990268, 0, -0.990268, 0.139173, 0, -1.5, 0.15)
+light_color = Color(1, 0.72, 0.34, 1)
+light_energy = 4.4
+spot_range = 5.4
+spot_attenuation = 1.35
+spot_angle = 48.0
+
+[node name="Bay3_ArchMoon" type="SpotLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 0.104528, 0.994522, 0, -0.994522, 0.104528, 43.2, 1.9, -0.25)
+light_color = Color(0.38, 0.74, 1, 1)
+light_energy = 3.0
+spot_range = 4.2
+spot_attenuation = 1.25
+spot_angle = 46.0
+
+[node name="Bay3_KazanLight" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.3, 0.68, 0.42)
+light_color = Color(1, 0.5, 0.14, 1)
+light_energy = 2.6
+omni_range = 3.4
+omni_attenuation = 1.65
+
+[node name="Flicker" type="Node" parent="Lighting/Bay3_KazanLight"]
+script = ExtResource("4_flicker")
+flicker_amplitude = 0.18
+flicker_speed = 7.2
+phase_offset = 2.1
+
+[node name="Bay0_KazanFire" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0.42, 0.32)
+script = ExtResource("18_kazan_fire")
+
+[node name="Bay3_KazanFire" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.3, 0.42, 0.32)
+script = ExtResource("18_kazan_fire")
+
+[node name="Gates" type="Node3D" parent="."]
+
+[node name="Gate_Room1Exit" type="StaticBody3D" parent="Gates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 0, 0)
+script = ExtResource("19_gate")
+starts_locked = true
+
+[node name="Gate_Room2Exit" type="StaticBody3D" parent="Gates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.4, 0, 0)
+script = ExtResource("19_gate")
+starts_locked = true
+
+[node name="Gate_BossEntry" type="StaticBody3D" parent="Gates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 0, 0)
+script = ExtResource("19_gate")
+starts_locked = true
+
+[node name="Shrines" type="Node3D" parent="."]
+
+[node name="PreBossShrine" type="Node3D" parent="Shrines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.4, 0, 0.32)
+script = ExtResource("20_shrine")
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Zone1_OuterArcade" type="Node3D" parent="Zones"]
+script = ExtResource("21_zone")
+zone_title = "OUTER ARCADE"
+zone_subtitle = "DIŞ BEDESTEN  ◆  CHAPTER I"
+min_x = -6.3
+max_x = 6.3
+cam_min_x = -4.2
+cam_max_x = 4.2
+trigger_x = -1.8
+lock_left_gate_on_enter = false
+lock_right_gate_on_enter = true
+right_gate_path = NodePath("../../Gates/Gate_Room1Exit")
+
+[node name="NizamSwordsman" parent="Zones/Zone1_OuterArcade" instance=ExtResource("9_swordsman")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 0)
+
+[node name="GozcuDrone" parent="Zones/Zone1_OuterArcade" instance=ExtResource("11_drone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 2.75, 0)
+
+[node name="Zone2_WardensCrossing" type="Node3D" parent="Zones"]
+script = ExtResource("21_zone")
+zone_title = "WARDEN'S CROSSING"
+zone_subtitle = "KALKAN GEÇİDİ"
+min_x = 8.1
+max_x = 20.7
+cam_min_x = 10.2
+cam_max_x = 18.6
+trigger_x = 8.8
+lock_left_gate_on_enter = true
+lock_right_gate_on_enter = true
+left_gate_path = NodePath("../../Gates/Gate_Room1Exit")
+right_gate_path = NodePath("../../Gates/Gate_Room2Exit")
+
+[node name="KalkanWarden" parent="Zones/Zone2_WardensCrossing" instance=ExtResource("10_warden")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0, 0)
+
+[node name="NizamSwordsman" parent="Zones/Zone2_WardensCrossing" instance=ExtResource("9_swordsman")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6, 0, 0)
+
+[node name="Wave2" type="Node3D" parent="Zones/Zone2_WardensCrossing"]
+
+[node name="KalkanWarden_W2" parent="Zones/Zone2_WardensCrossing/Wave2" instance=ExtResource("10_warden")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, 0)
+
+[node name="GozcuDrone_W2" parent="Zones/Zone2_WardensCrossing/Wave2" instance=ExtResource("11_drone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 2.75, 0)
+
+[node name="Zone3_LanternGauntlet" type="Node3D" parent="Zones"]
+script = ExtResource("21_zone")
+zone_title = "LANTERN GAUNTLET"
+zone_subtitle = "FENER KORİDORU  ◆  AMBUSH"
+min_x = 22.5
+max_x = 35.1
+cam_min_x = 24.6
+cam_max_x = 33.0
+trigger_x = 23.2
+lock_left_gate_on_enter = true
+lock_right_gate_on_enter = true
+left_gate_path = NodePath("../../Gates/Gate_Room2Exit")
+right_gate_path = NodePath("../../Gates/Gate_BossEntry")
+
+[node name="KalkanWarden" parent="Zones/Zone3_LanternGauntlet" instance=ExtResource("10_warden")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.4, 0, 0)
+
+[node name="NizamSwordsman_A" parent="Zones/Zone3_LanternGauntlet" instance=ExtResource("9_swordsman")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.6, 0, 0)
+
+[node name="GozcuDrone_A" parent="Zones/Zone3_LanternGauntlet" instance=ExtResource("11_drone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.4, 2.75, 0)
+
+[node name="Wave2" type="Node3D" parent="Zones/Zone3_LanternGauntlet"]
+
+[node name="KalkanWarden_W2A" parent="Zones/Zone3_LanternGauntlet/Wave2" instance=ExtResource("10_warden")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.8, 0, 0)
+
+[node name="NizamSwordsman_W2" parent="Zones/Zone3_LanternGauntlet/Wave2" instance=ExtResource("9_swordsman")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.0, 0, 0)
+
+[node name="GozcuDrone_W2A" parent="Zones/Zone3_LanternGauntlet/Wave2" instance=ExtResource("11_drone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.8, 2.75, 0)
+
+[node name="Zone4_TurncoatSanctum" type="Node3D" parent="Zones"]
+script = ExtResource("21_zone")
+zone_title = "SANCTUM OF THE TURNCOAT"
+zone_subtitle = "HAİN BÖLÜKBAŞI MEYDANI"
+min_x = 36.9
+max_x = 49.5
+cam_min_x = 39.0
+cam_max_x = 47.4
+trigger_x = 37.8
+is_boss_zone = true
+lock_left_gate_on_enter = true
+lock_right_gate_on_enter = false
+left_gate_path = NodePath("../../Gates/Gate_BossEntry")
+
+[node name="TurncoatJanissary" parent="Zones/Zone4_TurncoatSanctum" instance=ExtResource("8_boss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.2, 0, 0)
+
+[node name="BazaarRain" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, -0.6)
+script = ExtResource("5_rain")
+follow_target_path = NodePath("../CameraRig")
+
+[node name="RainAmbiencePlayer" type="AudioStreamPlayer" parent="."]
+script = ExtResource("12_rain_sfx")
+
+[node name="StormAtmosphere" type="Node" parent="."]
+script = ExtResource("17_storm_atmo")
+moon_light_path = NodePath("../Light_MoonKey")
+world_env_path = NodePath("../WorldEnvironment")
+
+[node name="Player" parent="." instance=ExtResource("6_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.02, 0)
+
+[node name="CombatRoomController" type="Node" parent="."]
+script = ExtResource("13_chapter")
+player_path = NodePath("../Player")
+camera_rig_path = NodePath("../CameraRig")
+zones_root_path = NodePath("../Zones")
+shrines_root_path = NodePath("../Shrines")
+start_spawn_x = -5.2
+full_min_x = -4.2
+full_max_x = 47.4
+
+[node name="EnemyCoordinatorComponent" type="Node" parent="CombatRoomController"]
+script = ExtResource("14_coord")
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.42, 11.4)
+script = ExtResource("7_camrig")
+target_path = NodePath("../Player")
+z_distance = 11.4
+y_offset = 1.42
+min_x = -4.2
+max_x = 4.2
+min_y = 1.25
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+current = true
+fov = 25.0
+
+[connection signal="camera_trauma_requested" from="Player" to="CameraRig" method="add_trauma"]

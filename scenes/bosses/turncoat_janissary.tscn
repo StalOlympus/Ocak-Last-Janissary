@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://lmhwuyl2k5ba"]
+
+[ext_resource type="Script" uid="uid://5bvm2bc2q1hb" path="res://scripts/enemies/turncoat_janissary.gd" id="1_boss"]
+[ext_resource type="PackedScene" uid="uid://oa8b4is3logv" path="res://assets/models/bosses/turncoat_janissary/turncoat_janissary.fbx" id="2_model"]
+[ext_resource type="AnimationLibrary" uid="uid://cdnfsayyliqa7" path="res://assets/animations/bosses/turncoat_janissary/turncoat_janissary_anim_lib.tres" id="3_animlib"]
+[ext_resource type="PackedScene" uid="uid://benrmclsensac" path="res://assets/models/weapons/weapon_turncoat_kilic.glb" id="4_sword"]
+[ext_resource type="Script" uid="uid://c11rdyyl7x74a" path="res://scripts/components/health_component.gd" id="5_health"]
+[ext_resource type="Script" uid="uid://bdkh0npdn3o14" path="res://scripts/components/hurtbox_component.gd" id="6_hurtbox"]
+[ext_resource type="Script" uid="uid://c5a2m5h005gyk" path="res://scripts/components/stepped_animation_component.gd" id="7_anim"]
+[ext_resource type="Script" uid="uid://c5asunyta847j" path="res://scripts/core/cel_material_applier.gd" id="8_cel"]
+[ext_resource type="Script" uid="uid://b11c4tu0n4vw1" path="res://scripts/components/execution_marker_component.gd" id="9_dc30r"]
+[ext_resource type="Script" uid="uid://boomv6bk7ho2o" path="res://scripts/components/combat_brain_component.gd" id="9_yr1h5"]
+[ext_resource type="Script" uid="uid://c3vyd6idoammk" path="res://scripts/components/enemy_bars_component.gd" id="10_a7dpl"]
+[ext_resource type="Script" uid="uid://6kyollhpq56b" path="res://scripts/components/corpse_slide_component.gd" id="12_wiqc6"]
+[ext_resource type="Script" path="res://scripts/core/state_machine.gd" id="13_sm"]
+[ext_resource type="Script" path="res://scripts/components/arena_motion_component.gd" id="14_motion"]
+[ext_resource type="Script" path="res://scripts/components/melee_strike_component.gd" id="15_strike"]
+[ext_resource type="Script" path="res://scripts/components/attack_token_component.gd" id="16_tokens"]
+[ext_resource type="Script" path="res://scripts/components/bone_weapon_mount_component.gd" id="17_mount"]
+[ext_resource type="Script" path="res://scripts/components/weapon_signal_glow_component.gd" id="18_wglow"]
+[ext_resource type="Script" path="res://scripts/components/enemy_telegraph_vfx_component.gd" id="19_tvfx"]
+[ext_resource type="Script" path="res://scripts/components/posture_decay_component.gd" id="20_decay"]
+[ext_resource type="Script" path="res://scripts/components/hit_react_component.gd" id="21_react"]
+[ext_resource type="Script" path="res://scripts/components/combo_sequencer_component.gd" id="22_cseq"]
+[ext_resource type="Resource" path="res://resources/bosses/turncoat_janissary/turncoat_moveset.tres" id="23_moveset"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/boss_idle_state.gd" id="24_st_idle"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/boss_dash_state.gd" id="25_st_dash"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/boss_backstep_state.gd" id="26_st_backstep"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/boss_guard_state.gd" id="27_st_guard"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/boss_telegraph_state.gd" id="28_st_tele"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/boss_strike_state.gd" id="29_st_strike"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/boss_leap_state.gd" id="30_st_leap"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/boss_traverse_state.gd" id="31_st_trav"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/boss_stagger_state.gd" id="32_st_stag"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/boss_posture_broken_state.gd" id="33_st_brk"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/boss_dead_state.gd" id="34_st_dead"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/boss_phase2_state.gd" id="35_st_p2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hurt"]
+size = Vector3(0.95, 2.1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_atk"]
+size = Vector3(1.85, 1.6, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_exec_ring"]
+shading_mode = 0
+albedo_color = Color(0.960784, 0.619608, 0.176471, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_exec"]
+material = SubResource("Mat_exec_ring")
+inner_radius = 0.25
+outer_radius = 0.36
+rings = 14
+ring_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="Mat_hp_bg"]
+shading_mode = 0
+albedo_color = Color(0.0509804, 0.0627451, 0.129412, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hp_bg"]
+material = SubResource("Mat_hp_bg")
+size = Vector3(1.16, 0.15, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hp_fill"]
+shading_mode = 0
+albedo_color = Color(0.721569, 0.113725, 0.227451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hp_fill"]
+material = SubResource("Mat_hp_fill")
+size = Vector3(1.1, 0.06, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="Mat_posture_fill"]
+shading_mode = 0
+albedo_color = Color(0.960784, 0.619608, 0.176471, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_posture_fill"]
+material = SubResource("Mat_posture_fill")
+size = Vector3(1.1, 0.042, 0.06)
+
+[node name="TurncoatJanissary" type="Node3D" unique_id=949501082]
+script = ExtResource("1_boss")
+stagger_time = 0.92
+parry_posture_damage = 22
+parry_chain_poise = true
+parry_chain_bonus_posture = 12
+execute_hp_threshold_ratio = 0.32
+critical_deathblow_ratio = 0.28
+
+[node name="HealthComponent" type="Node" parent="." unique_id=725880106]
+script = ExtResource("5_health")
+max_hp = 760
+max_posture = 185
+
+[node name="HurtboxComponent" type="Area3D" parent="." unique_id=345603057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_hurtbox")
+health_path = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxComponent" unique_id=1044021819]
+shape = SubResource("BoxShape3D_hurt")
+
+[node name="AttackArea" type="Area3D" parent="." unique_id=2125237839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.05, 0)
+collision_layer = 8
+collision_mask = 32
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=279351600]
+shape = SubResource("BoxShape3D_atk")
+
+[node name="ModelPivot" type="Node3D" parent="." unique_id=1427844345]
+transform = Transform3D(0, 0, -2.08, 0, 2.08, 0, 2.08, 0, 0, 0, 0, 0)
+
+[node name="TurncoatModel" parent="ModelPivot" unique_id=2072125264 instance=ExtResource("2_model")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ModelPivot" unique_id=1909593160]
+root_node = NodePath("../TurncoatModel")
+libraries/ = ExtResource("3_animlib")
+
+[node name="SteppedAnimationComponent" type="Node" parent="." unique_id=265714316]
+script = ExtResource("7_anim")
+model_root = NodePath("../ModelPivot")
+step_fps = 15.0
+root_bone_name = "Hips"
+
+[node name="CelMaterialApplier" type="Node" parent="." unique_id=325636552]
+script = ExtResource("8_cel")
+target_root = NodePath("../ModelPivot/TurncoatModel")
+apply_outline = true
+outline_px = 0.85
+outline_color = Color(0.028, 0.035, 0.078, 1)
+shadow_tint = Color(0.2, 0.24, 0.44, 1)
+shadow_lift = 0.04
+rim_strength = 0.68
+albedo_darken = 1.12
+specular_strength = 0.26
+rim_color = Color(1, 0.64, 0.24, 1)
+ambient_rim_strength = 0.28
+max_emission_energy = 1.2
+texture_lod = 2.8
+light_wrap = 0.55
+
+[node name="ExecRing" type="MeshInstance3D" parent="." unique_id=169673909]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.2, 0.28)
+visible = false
+mesh = SubResource("TorusMesh_exec")
+script = ExtResource("9_dc30r")
+
+[node name="HPBar" type="Node3D" parent="." unique_id=1883429421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.42, 0.2)
+script = ExtResource("10_a7dpl")
+half_width = 0.55
+
+[node name="BG" type="MeshInstance3D" parent="HPBar" unique_id=1648421853]
+mesh = SubResource("BoxMesh_hp_bg")
+
+[node name="Fill" type="MeshInstance3D" parent="HPBar" unique_id=1200784167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027, 0.01)
+mesh = SubResource("BoxMesh_hp_fill")
+
+[node name="PostureFill" type="MeshInstance3D" parent="HPBar" unique_id=1469877573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.036, 0.01)
+mesh = SubResource("BoxMesh_posture_fill")
+
+[node name="CombatBrainComponent" type="Node" parent="." unique_id=1772995430]
+script = ExtResource("9_yr1h5")
+guard_hit_threshold = 2
+dash_cd_p1 = 1.55
+dash_cd_p2 = 1.1
+leap_cd_p1 = 3.1
+leap_cd_p2 = 2.2
+guard_cd = 2.0
+
+[node name="CorpseSlideComponent" type="Node" parent="." unique_id=1924134492]
+script = ExtResource("12_wiqc6")
+
+[node name="ArenaMotionComponent" type="Node" parent="."]
+script = ExtResource("14_motion")
+
+[node name="MeleeStrikeComponent" type="Node" parent="."]
+script = ExtResource("15_strike")
+
+[node name="AttackTokenComponent" type="Node" parent="."]
+script = ExtResource("16_tokens")
+
+[node name="BoneWeaponMountComponent" type="Node" parent="."]
+script = ExtResource("17_mount")
+weapon_scene = ExtResource("4_sword")
+mount_position = Vector3(0.004, 0.055, 0.024)
+mount_rotation_deg = Vector3(180, 0, 12)
+mount_scale = Vector3(0.54, 0.54, 0.54)
+
+[node name="WeaponSignalGlowComponent" type="Node" parent="."]
+script = ExtResource("18_wglow")
+
+[node name="EnemyTelegraphVFXComponent" type="Node3D" parent="."]
+script = ExtResource("19_tvfx")
+
+[node name="HitReactComponent" type="Node" parent="."]
+script = ExtResource("21_react")
+
+[node name="ComboSequencerComponent" type="Node" parent="."]
+script = ExtResource("22_cseq")
+moveset = ExtResource("23_moveset")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("13_sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("24_st_idle")
+
+[node name="Dash" type="Node" parent="StateMachine"]
+script = ExtResource("25_st_dash")
+
+[node name="Backstep" type="Node" parent="StateMachine"]
+script = ExtResource("26_st_backstep")
+
+[node name="Guard" type="Node" parent="StateMachine"]
+script = ExtResource("27_st_guard")
+
+[node name="Telegraph" type="Node" parent="StateMachine"]
+script = ExtResource("28_st_tele")
+
+[node name="Strike" type="Node" parent="StateMachine"]
+script = ExtResource("29_st_strike")
+
+[node name="Leap" type="Node" parent="StateMachine"]
+script = ExtResource("30_st_leap")
+
+[node name="Traverse" type="Node" parent="StateMachine"]
+script = ExtResource("31_st_trav")
+
+[node name="Stagger" type="Node" parent="StateMachine"]
+script = ExtResource("32_st_stag")
+
+[node name="PostureBroken" type="Node" parent="StateMachine"]
+script = ExtResource("33_st_brk")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("34_st_dead")
+
+[node name="Phase2Transition" type="Node" parent="StateMachine"]
+script = ExtResource("35_st_p2")
+
+[node name="PostureDecayComponent" type="Node" parent="."]
+script = ExtResource("20_decay")
+delay = 3.2
+rate = 7.5
+phase2_mult = 0.9

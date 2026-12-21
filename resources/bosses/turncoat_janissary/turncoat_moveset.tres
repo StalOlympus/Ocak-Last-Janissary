@@ -1,0 +1,335 @@
+[gd_resource type="Resource" script_class="BossMoveset" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combo_set.gd" id="1_6vf8o"]
+[ext_resource type="Script" path="res://scripts/combat/combo_step.gd" id="2_nqdl7"]
+[ext_resource type="Script" path="res://scripts/combat/boss_moveset.gd" id="3_pa32n"]
+
+[sub_resource type="Resource" id="Resource_yqtew"]
+script = ExtResource("2_nqdl7")
+clip = &"12_amber_pommel_strike"
+lunge_speed = 4.8
+telegraph_duration = 0.36
+strike_duration = 0.2
+
+[sub_resource type="Resource" id="Resource_m0oo3"]
+script = ExtResource("2_nqdl7")
+clip = &"09_amber_heavy_combo_2"
+lunge_speed = 6.4
+telegraph_duration = 0.38
+strike_duration = 0.22
+
+[sub_resource type="Resource" id="Resource_3q7ki"]
+script = ExtResource("1_6vf8o")
+category = &"close_punish"
+weight = 0.55
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_yqtew"), SubResource("Resource_m0oo3")])
+
+[sub_resource type="Resource" id="Resource_gml57"]
+script = ExtResource("2_nqdl7")
+clip = &"16_crimson_counter_shove"
+crimson = true
+lunge_speed = 6.2
+telegraph_duration = 0.48
+strike_duration = 0.23
+
+[sub_resource type="Resource" id="Resource_o5mff"]
+script = ExtResource("1_6vf8o")
+category = &"close_punish"
+weight = 0.45
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_gml57")])
+
+[sub_resource type="Resource" id="Resource_e870i"]
+script = ExtResource("2_nqdl7")
+clip = &"14_crimson_heavy_stab"
+crimson = true
+lunge_speed = 10.5
+telegraph_duration = 0.56
+
+[sub_resource type="Resource" id="Resource_c0sj5"]
+script = ExtResource("1_6vf8o")
+category = &"crimson_lunge"
+weight = 0.55
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_e870i")])
+
+[sub_resource type="Resource" id="Resource_45hu0"]
+script = ExtResource("2_nqdl7")
+clip = &"13_crimson_heavy_flourish"
+crimson = true
+lunge_speed = 7.2
+telegraph_duration = 0.54
+
+[sub_resource type="Resource" id="Resource_l380w"]
+script = ExtResource("1_6vf8o")
+category = &"crimson_lunge"
+weight = 0.45
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_45hu0")])
+
+[sub_resource type="Resource" id="Resource_c1_s1"]
+script = ExtResource("2_nqdl7")
+lunge_speed = 6.0
+telegraph_duration = 0.42
+
+[sub_resource type="Resource" id="Resource_c1_s2"]
+script = ExtResource("2_nqdl7")
+clip = &"09_amber_heavy_combo_2"
+lunge_speed = 6.8
+telegraph_duration = 0.36
+strike_duration = 0.22
+
+[sub_resource type="Resource" id="Resource_c1_s3"]
+script = ExtResource("2_nqdl7")
+clip = &"10_amber_heavy_combo_3"
+lunge_speed = 7.4
+telegraph_duration = 0.39
+has_phase2_variant = true
+phase2_clip = &"13_crimson_heavy_flourish"
+phase2_crimson = true
+phase2_lunge_speed = 8.4
+phase2_telegraph_duration = 0.54
+
+[sub_resource type="Resource" id="Resource_c1"]
+script = ExtResource("1_6vf8o")
+weight = 0.24
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_c1_s1"), SubResource("Resource_c1_s2"), SubResource("Resource_c1_s3")])
+
+[sub_resource type="Resource" id="Resource_c2_s1"]
+script = ExtResource("2_nqdl7")
+clip = &"11_amber_fencing_poke"
+lunge_speed = 7.2
+telegraph_duration = 0.38
+strike_duration = 0.21
+
+[sub_resource type="Resource" id="Resource_c2_s2"]
+script = ExtResource("2_nqdl7")
+clip = &"09_amber_heavy_combo_2"
+lunge_speed = 6.6
+telegraph_duration = 0.35
+strike_duration = 0.22
+
+[sub_resource type="Resource" id="Resource_c2_s3"]
+script = ExtResource("2_nqdl7")
+clip = &"12_amber_pommel_strike"
+lunge_speed = 6.2
+telegraph_duration = 0.35
+strike_duration = 0.21
+phase1_chance = 0.45
+
+[sub_resource type="Resource" id="Resource_c2"]
+script = ExtResource("1_6vf8o")
+weight = 0.22
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_c2_s1"), SubResource("Resource_c2_s2"), SubResource("Resource_c2_s3")])
+
+[sub_resource type="Resource" id="Resource_c3_s1"]
+script = ExtResource("2_nqdl7")
+lunge_speed = 6.0
+telegraph_duration = 0.42
+
+[sub_resource type="Resource" id="Resource_c3_s2"]
+script = ExtResource("2_nqdl7")
+clip = &"10_amber_heavy_combo_3"
+lunge_speed = 7.8
+telegraph_duration = 0.52
+strike_duration = 0.23
+
+[sub_resource type="Resource" id="Resource_c3_s3"]
+script = ExtResource("2_nqdl7")
+clip = &"14_crimson_heavy_stab"
+crimson = true
+lunge_speed = 9.6
+telegraph_duration = 0.52
+phase1_chance = 0.0
+phase2_chance = 0.85
+
+[sub_resource type="Resource" id="Resource_c3"]
+script = ExtResource("1_6vf8o")
+weight = 0.2
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_c3_s1"), SubResource("Resource_c3_s2"), SubResource("Resource_c3_s3")])
+
+[sub_resource type="Resource" id="Resource_c4_s1"]
+script = ExtResource("2_nqdl7")
+clip = &"12_amber_pommel_strike"
+lunge_speed = 5.4
+telegraph_duration = 0.36
+strike_duration = 0.21
+
+[sub_resource type="Resource" id="Resource_c4_s2"]
+script = ExtResource("2_nqdl7")
+clip = &"16_crimson_counter_shove"
+crimson = true
+lunge_speed = 7.0
+telegraph_duration = 0.5
+strike_duration = 0.23
+
+[sub_resource type="Resource" id="Resource_c4"]
+script = ExtResource("1_6vf8o")
+weight = 0.18
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_c4_s1"), SubResource("Resource_c4_s2")])
+
+[sub_resource type="Resource" id="Resource_c5_s1"]
+script = ExtResource("2_nqdl7")
+clip = &"11_amber_fencing_poke"
+lunge_speed = 7.0
+telegraph_duration = 0.38
+strike_duration = 0.21
+
+[sub_resource type="Resource" id="Resource_c5_s2"]
+script = ExtResource("2_nqdl7")
+clip = &"10_amber_heavy_combo_3"
+lunge_speed = 7.4
+telegraph_duration = 0.4
+has_phase2_variant = true
+phase2_clip = &"09_amber_heavy_combo_2"
+phase2_lunge_speed = 7.0
+phase2_telegraph_duration = 0.35
+phase2_strike_duration = 0.22
+
+[sub_resource type="Resource" id="Resource_c5_s3"]
+script = ExtResource("2_nqdl7")
+clip = &"10_amber_heavy_combo_3"
+lunge_speed = 8.0
+telegraph_duration = 0.38
+phase1_chance = 0.0
+
+[sub_resource type="Resource" id="Resource_c5"]
+script = ExtResource("1_6vf8o")
+weight = 0.16
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_c5_s1"), SubResource("Resource_c5_s2"), SubResource("Resource_c5_s3")])
+
+[sub_resource type="Resource" id="Resource_ih56g"]
+script = ExtResource("2_nqdl7")
+clip = &"14_crimson_heavy_stab"
+crimson = true
+lunge_speed = 9.5
+telegraph_duration = 0.48
+
+[sub_resource type="Resource" id="Resource_yq6g2"]
+script = ExtResource("1_6vf8o")
+category = &"dash_followup_crimson"
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_ih56g")])
+
+[sub_resource type="Resource" id="Resource_jywjk"]
+script = ExtResource("2_nqdl7")
+clip = &"11_amber_fencing_poke"
+lunge_speed = 6.4
+telegraph_duration = 0.34
+strike_duration = 0.21
+
+[sub_resource type="Resource" id="Resource_g07xu"]
+script = ExtResource("2_nqdl7")
+clip = &"09_amber_heavy_combo_2"
+lunge_speed = 5.8
+telegraph_duration = 0.38
+strike_duration = 0.22
+phase1_chance = 0.5
+
+[sub_resource type="Resource" id="Resource_df_p2"]
+script = ExtResource("2_nqdl7")
+clip = &"13_crimson_heavy_flourish"
+crimson = true
+lunge_speed = 8.0
+telegraph_duration = 0.54
+phase1_chance = 0.0
+phase2_chance = 0.7
+
+[sub_resource type="Resource" id="Resource_3d20h"]
+script = ExtResource("1_6vf8o")
+category = &"dash_followup_amber"
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_jywjk"), SubResource("Resource_g07xu"), SubResource("Resource_df_p2")])
+
+[sub_resource type="Resource" id="Resource_5kvf8"]
+script = ExtResource("2_nqdl7")
+clip = &"12_amber_pommel_strike"
+lunge_speed = 6.2
+telegraph_duration = 0.36
+strike_duration = 0.21
+
+[sub_resource type="Resource" id="Resource_rp1_p2"]
+script = ExtResource("2_nqdl7")
+clip = &"09_amber_heavy_combo_2"
+lunge_speed = 6.4
+telegraph_duration = 0.36
+strike_duration = 0.22
+phase1_chance = 0.0
+phase2_chance = 0.65
+
+[sub_resource type="Resource" id="Resource_61i13"]
+script = ExtResource("1_6vf8o")
+category = &"riposte"
+weight = 0.5
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_5kvf8"), SubResource("Resource_rp1_p2")])
+
+[sub_resource type="Resource" id="Resource_oynis"]
+script = ExtResource("2_nqdl7")
+clip = &"11_amber_fencing_poke"
+lunge_speed = 6.2
+telegraph_duration = 0.36
+strike_duration = 0.21
+
+[sub_resource type="Resource" id="Resource_rp2_p2"]
+script = ExtResource("2_nqdl7")
+clip = &"09_amber_heavy_combo_2"
+lunge_speed = 6.4
+telegraph_duration = 0.36
+strike_duration = 0.22
+phase1_chance = 0.0
+phase2_chance = 0.65
+
+[sub_resource type="Resource" id="Resource_vpkjx"]
+script = ExtResource("1_6vf8o")
+category = &"riposte"
+weight = 0.5
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_oynis"), SubResource("Resource_rp2_p2")])
+
+[sub_resource type="Resource" id="Resource_x045c"]
+script = ExtResource("2_nqdl7")
+clip = &"16_crimson_counter_shove"
+crimson = true
+telegraph_duration = 0.48
+
+[sub_resource type="Resource" id="Resource_5c17o"]
+script = ExtResource("1_6vf8o")
+category = &"guard_expire"
+weight = 0.5
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_x045c")])
+
+[sub_resource type="Resource" id="Resource_2g2xw"]
+script = ExtResource("2_nqdl7")
+clip = &"12_amber_pommel_strike"
+lunge_speed = 4.6
+telegraph_duration = 0.36
+strike_duration = 0.21
+
+[sub_resource type="Resource" id="Resource_i2c3l"]
+script = ExtResource("1_6vf8o")
+category = &"guard_expire"
+weight = 0.5
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_2g2xw")])
+
+[sub_resource type="Resource" id="Resource_dfkld"]
+script = ExtResource("2_nqdl7")
+clip = &"16_crimson_counter_shove"
+crimson = true
+lunge_speed = 6.2
+strike_duration = 0.23
+
+[sub_resource type="Resource" id="Resource_v6v8c"]
+script = ExtResource("1_6vf8o")
+category = &"counter_shove"
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_dfkld")])
+
+[sub_resource type="Resource" id="Resource_lf_s1"]
+script = ExtResource("2_nqdl7")
+clip = &"11_amber_fencing_poke"
+lunge_speed = 6.5
+telegraph_duration = 0.38
+strike_duration = 0.21
+
+[sub_resource type="Resource" id="Resource_lf"]
+script = ExtResource("1_6vf8o")
+category = &"leap_followup"
+steps = Array[ExtResource("2_nqdl7")]([SubResource("Resource_lf_s1")])
+
+[resource]
+script = ExtResource("3_pa32n")
+combo_sets = Array[ExtResource("1_6vf8o")]([SubResource("Resource_3q7ki"), SubResource("Resource_o5mff"), SubResource("Resource_c0sj5"), SubResource("Resource_l380w"), SubResource("Resource_c1"), SubResource("Resource_c2"), SubResource("Resource_c3"), SubResource("Resource_c4"), SubResource("Resource_c5"), SubResource("Resource_yq6g2"), SubResource("Resource_3d20h"), SubResource("Resource_61i13"), SubResource("Resource_vpkjx"), SubResource("Resource_5c17o"), SubResource("Resource_i2c3l"), SubResource("Resource_v6v8c"), SubResource("Resource_lf")])
+phase2_telegraph_mult = 0.88

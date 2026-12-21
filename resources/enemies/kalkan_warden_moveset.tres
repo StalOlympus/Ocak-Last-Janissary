@@ -1,0 +1,140 @@
+[gd_resource type="Resource" script_class="BossMoveset" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combo_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://scripts/combat/combo_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://scripts/combat/boss_moveset.gd" id="3_ms"]
+
+[sub_resource type="Resource" id="Step_c1_a"]
+script = ExtResource("2_step")
+clip = &"08_amber_heavy_combo_1"
+lunge_speed = 4.2
+telegraph_duration = 0.5
+strike_duration = 0.24
+
+[sub_resource type="Resource" id="Step_c1_b"]
+script = ExtResource("2_step")
+clip = &"10_amber_heavy_combo_3"
+lunge_speed = 5.4
+telegraph_duration = 0.48
+strike_duration = 0.24
+
+[sub_resource type="Resource" id="Set_c1"]
+script = ExtResource("1_set")
+category = &"combo"
+weight = 0.55
+steps = Array[ExtResource("2_step")]([SubResource("Step_c1_a"), SubResource("Step_c1_b")])
+
+[sub_resource type="Resource" id="Step_c2_a"]
+script = ExtResource("2_step")
+clip = &"12_amber_pommel_strike"
+lunge_speed = 4.5
+telegraph_duration = 0.46
+strike_duration = 0.22
+
+[sub_resource type="Resource" id="Step_c2_b"]
+script = ExtResource("2_step")
+clip = &"16_crimson_counter_shove"
+crimson = true
+lunge_speed = 5.5
+telegraph_duration = 0.58
+strike_duration = 0.24
+phase1_chance = 0.5
+
+[sub_resource type="Resource" id="Set_c2"]
+script = ExtResource("1_set")
+category = &"combo"
+weight = 0.45
+steps = Array[ExtResource("2_step")]([SubResource("Step_c2_a"), SubResource("Step_c2_b")])
+
+[sub_resource type="Resource" id="Step_cp"]
+script = ExtResource("2_step")
+clip = &"16_crimson_counter_shove"
+crimson = true
+lunge_speed = 5.2
+telegraph_duration = 0.56
+strike_duration = 0.24
+
+[sub_resource type="Resource" id="Set_cp"]
+script = ExtResource("1_set")
+category = &"close_punish"
+steps = Array[ExtResource("2_step")]([SubResource("Step_cp")])
+
+[sub_resource type="Resource" id="Step_cl"]
+script = ExtResource("2_step")
+clip = &"13_crimson_heavy_flourish"
+crimson = true
+lunge_speed = 6.2
+telegraph_duration = 0.62
+strike_duration = 0.24
+
+[sub_resource type="Resource" id="Set_cl"]
+script = ExtResource("1_set")
+category = &"crimson_lunge"
+steps = Array[ExtResource("2_step")]([SubResource("Step_cl")])
+
+[sub_resource type="Resource" id="Step_da"]
+script = ExtResource("2_step")
+clip = &"12_amber_pommel_strike"
+lunge_speed = 4.8
+telegraph_duration = 0.44
+strike_duration = 0.22
+
+[sub_resource type="Resource" id="Set_da"]
+script = ExtResource("1_set")
+category = &"dash_followup_amber"
+steps = Array[ExtResource("2_step")]([SubResource("Step_da")])
+
+[sub_resource type="Resource" id="Step_dc"]
+script = ExtResource("2_step")
+clip = &"13_crimson_heavy_flourish"
+crimson = true
+lunge_speed = 6.0
+telegraph_duration = 0.6
+strike_duration = 0.24
+
+[sub_resource type="Resource" id="Set_dc"]
+script = ExtResource("1_set")
+category = &"dash_followup_crimson"
+steps = Array[ExtResource("2_step")]([SubResource("Step_dc")])
+
+[sub_resource type="Resource" id="Step_rp"]
+script = ExtResource("2_step")
+clip = &"12_amber_pommel_strike"
+lunge_speed = 5.2
+telegraph_duration = 0.4
+strike_duration = 0.22
+
+[sub_resource type="Resource" id="Set_rp"]
+script = ExtResource("1_set")
+category = &"riposte"
+steps = Array[ExtResource("2_step")]([SubResource("Step_rp")])
+
+[sub_resource type="Resource" id="Step_ge"]
+script = ExtResource("2_step")
+clip = &"16_crimson_counter_shove"
+crimson = true
+lunge_speed = 5.4
+telegraph_duration = 0.54
+strike_duration = 0.24
+
+[sub_resource type="Resource" id="Set_ge"]
+script = ExtResource("1_set")
+category = &"guard_expire"
+steps = Array[ExtResource("2_step")]([SubResource("Step_ge")])
+
+[sub_resource type="Resource" id="Step_cs"]
+script = ExtResource("2_step")
+clip = &"16_crimson_counter_shove"
+crimson = true
+lunge_speed = 5.4
+telegraph_duration = 0.54
+strike_duration = 0.24
+
+[sub_resource type="Resource" id="Set_cs"]
+script = ExtResource("1_set")
+category = &"counter_shove"
+steps = Array[ExtResource("2_step")]([SubResource("Step_cs")])
+
+[resource]
+script = ExtResource("3_ms")
+combo_sets = Array[ExtResource("1_set")]([SubResource("Set_c1"), SubResource("Set_c2"), SubResource("Set_cp"), SubResource("Set_cl"), SubResource("Set_da"), SubResource("Set_dc"), SubResource("Set_rp"), SubResource("Set_ge"), SubResource("Set_cs")])

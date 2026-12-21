@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://jtyu0mp5dqfw"]
+
+[ext_resource type="Script" uid="uid://bphwb4unxl815" path="res://scripts/enemies/nizam_trooper.gd" id="1_trooper"]
+[ext_resource type="Script" uid="uid://c11rdyyl7x74a" path="res://scripts/components/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://bdkh0npdn3o14" path="res://scripts/components/hurtbox_component.gd" id="3_hurtbox"]
+[ext_resource type="Script" uid="uid://c5asunyta847j" path="res://scripts/core/cel_material_applier.gd" id="4_cel"]
+[ext_resource type="Script" path="res://scripts/components/enemy_bars_component.gd" id="5_bars"]
+[ext_resource type="Script" path="res://scripts/components/execution_marker_component.gd" id="6_exec_marker"]
+[ext_resource type="Script" path="res://scripts/components/corpse_slide_component.gd" id="7_corpse"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hurt"]
+size = Vector3(0.82, 1.8, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_atk"]
+size = Vector3(1.5, 1.4, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_steel"]
+albedo_color = Color(0.239216, 0.258824, 0.345098, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+material = SubResource("Mat_steel")
+size = Vector3(0.58, 0.22, 0.52)
+
+[sub_resource type="BoxMesh" id="BoxMesh_torso"]
+material = SubResource("Mat_steel")
+size = Vector3(0.52, 0.98, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_bronze"]
+albedo_color = Color(0.831373, 0.635294, 0.298039, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shoulder"]
+material = SubResource("Mat_bronze")
+size = Vector3(0.68, 0.22, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_head"]
+material = SubResource("Mat_steel")
+size = Vector3(0.36, 0.38, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="Mat_visor"]
+albedo_color = Color(0.831373, 0.635294, 0.298039, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_visor"]
+material = SubResource("Mat_visor")
+size = Vector3(0.3, 0.08, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+material = SubResource("Mat_bronze")
+size = Vector3(0.15, 0.6, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="Mat_baton"]
+albedo_color = Color(0.960784, 0.619608, 0.176471, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_baton"]
+material = SubResource("Mat_baton")
+size = Vector3(0.12, 0.72, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_strike_arc"]
+material = SubResource("Mat_baton")
+size = Vector3(0.95, 0.18, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="Mat_exec_ring"]
+shading_mode = 0
+albedo_color = Color(0.960784, 0.619608, 0.176471, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_exec"]
+material = SubResource("Mat_exec_ring")
+inner_radius = 0.22
+outer_radius = 0.32
+rings = 14
+ring_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="Mat_hp_bg"]
+shading_mode = 0
+albedo_color = Color(0.0509804, 0.0627451, 0.129412, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hp_bg"]
+material = SubResource("Mat_hp_bg")
+size = Vector3(0.96, 0.14, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hp_fill"]
+shading_mode = 0
+albedo_color = Color(0.721569, 0.113725, 0.227451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hp_fill"]
+material = SubResource("Mat_hp_fill")
+size = Vector3(0.9, 0.055, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="Mat_posture_fill"]
+shading_mode = 0
+albedo_color = Color(0.960784, 0.619608, 0.176471, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_posture_fill"]
+material = SubResource("Mat_posture_fill")
+size = Vector3(0.9, 0.04, 0.06)
+
+[node name="NizamTrooper" type="Node3D" unique_id=1836696793]
+script = ExtResource("1_trooper")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=615181221]
+script = ExtResource("2_health")
+max_hp = 55
+max_posture = 45
+
+[node name="HurtboxComponent" type="Area3D" parent="." unique_id=1537694160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hurtbox")
+health_path = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxComponent" unique_id=810912706]
+shape = SubResource("BoxShape3D_hurt")
+
+[node name="AttackArea" type="Area3D" parent="." unique_id=865920584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 1, 0)
+collision_layer = 8
+collision_mask = 32
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=2120052721]
+shape = SubResource("BoxShape3D_atk")
+
+[node name="BodyPivot" type="Node3D" parent="." unique_id=1921870899]
+
+[node name="BaseMesh" type="MeshInstance3D" parent="BodyPivot" unique_id=725422798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("BoxMesh_base")
+
+[node name="TorsoMesh" type="MeshInstance3D" parent="BodyPivot" unique_id=413910908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("BoxMesh_torso")
+
+[node name="ShoulderMesh" type="MeshInstance3D" parent="BodyPivot" unique_id=1738563851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0)
+mesh = SubResource("BoxMesh_shoulder")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="BodyPivot" unique_id=205867784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0)
+mesh = SubResource("BoxMesh_head")
+
+[node name="VisorMesh" type="MeshInstance3D" parent="BodyPivot" unique_id=2139753784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.6, 0.16)
+mesh = SubResource("BoxMesh_visor")
+
+[node name="ArmPivot" type="Node3D" parent="BodyPivot" unique_id=1789112738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 1.22, 0.2)
+
+[node name="ArmMesh" type="MeshInstance3D" parent="BodyPivot/ArmPivot" unique_id=1043694603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+mesh = SubResource("BoxMesh_arm")
+
+[node name="BatonMesh" type="MeshInstance3D" parent="BodyPivot/ArmPivot" unique_id=1406141907]
+transform = Transform3D(0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1, 0.26, -0.56, 0)
+mesh = SubResource("BoxMesh_baton")
+
+[node name="StrikeArc" type="MeshInstance3D" parent="BodyPivot/ArmPivot" unique_id=422762933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, -0.35, 0.1)
+visible = false
+mesh = SubResource("BoxMesh_strike_arc")
+
+[node name="ExecRing" type="MeshInstance3D" parent="." unique_id=832216358]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.05, 0.25)
+visible = false
+mesh = SubResource("TorusMesh_exec")
+script = ExtResource("6_exec_marker")
+
+[node name="HPBar" type="Node3D" parent="." unique_id=985963341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, 0.2)
+script = ExtResource("5_bars")
+half_width = 0.45
+
+[node name="BG" type="MeshInstance3D" parent="HPBar" unique_id=1568959383]
+mesh = SubResource("BoxMesh_hp_bg")
+
+[node name="Fill" type="MeshInstance3D" parent="HPBar" unique_id=667658415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0.01)
+mesh = SubResource("BoxMesh_hp_fill")
+
+[node name="PostureFill" type="MeshInstance3D" parent="HPBar" unique_id=568446360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.035, 0.01)
+mesh = SubResource("BoxMesh_posture_fill")
+
+[node name="CelMaterialApplier" type="Node" parent="." unique_id=1800233261]
+script = ExtResource("4_cel")
+target_root = NodePath("../BodyPivot")
+apply_outline = true
+outline_px = 0.85
+ambient_floor = 0.28
+shadow_lift = 0.04
+rim_strength = 0.55
+albedo_darken = 1.04
+specular_strength = 0.28
+rim_color = Color(0.96, 0.65, 0.14, 1)
+ambient_rim_strength = 0.22
+light_wrap = 0.55
+
+[node name="CorpseSlideComponent" type="Node" parent="." unique_id=1942003001]
+script = ExtResource("7_corpse")

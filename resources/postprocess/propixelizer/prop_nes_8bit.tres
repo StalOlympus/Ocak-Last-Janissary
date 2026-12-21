@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ProPixelizerProfile" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/propixelizer/Palette_NES_lookup.png" id="1_ms8wy"]
+[ext_resource type="Script" path="res://scripts/postprocess/propixelizer_profile.gd" id="2_nmjm1"]
+
+[resource]
+script = ExtResource("2_nmjm1")
+preset_name = "ProP NES 8-Bit"
+pixel_scale = 2
+palette_lut = ExtResource("1_ms8wy")
+lut_strength = 0.65
+edge_ink_strength = 0.14

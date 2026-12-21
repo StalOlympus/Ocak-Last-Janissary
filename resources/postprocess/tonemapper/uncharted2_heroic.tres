@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ArtisticTonemapperProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/postprocess/artistic_tonemapper_profile.gd" id="1_xgmca"]
+
+[resource]
+script = ExtResource("1_xgmca")
+preset_name = "Uncharted 2 Heroic"
+tonemapper_operator = 20
+exposure = 0.08
+vibrance = 0.16
+contrast = 1.05
+toe_strength = 0.06
+highlight_tint = Color(1, 0.86, 0.56, 0.18)
+shadow_tint = Color(0.15, 0.24, 0.48, 0.18)
+split_balance = 0.1

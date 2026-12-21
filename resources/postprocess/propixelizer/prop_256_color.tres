@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ProPixelizerProfile" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/propixelizer/Palette_256_lookup.png" id="1_hwy8n"]
+[ext_resource type="Script" path="res://scripts/postprocess/propixelizer_profile.gd" id="2_67do6"]
+
+[resource]
+script = ExtResource("2_67do6")
+preset_name = "ProP 256-Color"
+palette_lut = ExtResource("1_hwy8n")
+lut_strength = 0.85
+edge_ink_strength = 0.2

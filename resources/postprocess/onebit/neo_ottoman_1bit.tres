@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ArtisticOneBitProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/postprocess/artistic_onebit_profile.gd" id="1_xhmrp"]
+
+[sub_resource type="Gradient" id="Gradient_5hii2"]
+offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
+colors = PackedColorArray(0.043137256, 0.0627451, 0.14117648, 1, 0.09411765, 0.8392157, 0.8156863, 1, 1, 0.69803923, 0.14117648, 1, 1, 0.99215686, 0.9607843, 1)
+
+[resource]
+script = ExtResource("1_xhmrp")
+preset_name = "Neo-Ottoman 1-Bit"
+intensity = 1.0
+edges = 0.85
+noise_strength = 0.3
+color_mode = 1
+gradient = SubResource("Gradient_5hii2")

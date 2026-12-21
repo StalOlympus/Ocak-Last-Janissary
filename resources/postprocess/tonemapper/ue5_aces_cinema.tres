@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ArtisticTonemapperProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/postprocess/artistic_tonemapper_profile.gd" id="1_1dnel"]
+
+[resource]
+script = ExtResource("1_1dnel")
+preset_name = "UE5 ACES Cinema"
+tonemapper_operator = 16
+exposure = 0.14
+vibrance = 0.12
+contrast = 1.04
+toe_strength = 0.08
+shoulder_strength = 0.15
+highlight_tint = Color(1, 0.85, 0.58, 0.18)
+shadow_tint = Color(0.16, 0.26, 0.52, 0.2)
+gamma = 1.01

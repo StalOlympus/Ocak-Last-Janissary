@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ArtisticTonemapperProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/postprocess/artistic_tonemapper_profile.gd" id="1_yudve"]
+
+[resource]
+script = ExtResource("1_yudve")
+preset_name = "ACES 1.3 Wide Gamut"
+tonemapper_operator = 14
+exposure = 0.06
+vibrance = 0.14
+agc_expand_gamut = 0.85
+agc_rgc_strength = 0.9
+toe_strength = 0.06

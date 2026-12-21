@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ArtisticOneBitProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/postprocess/artistic_onebit_profile.gd" id="1_nebnr"]
+
+[sub_resource type="Gradient" id="Gradient_2mm7e"]
+offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
+colors = PackedColorArray(0.023529412, 0.050980393, 0.101960786, 1, 0.043137256, 0.41960785, 0.47843137, 1, 0.09411765, 0.8392157, 0.8156863, 1, 0.9098039, 1, 1, 1)
+
+[resource]
+script = ExtResource("1_nebnr")
+preset_name = "Cyber Phosphor"
+intensity = 1.0
+edges = 0.95
+noise_strength = 0.32
+color_mode = 1
+gradient = SubResource("Gradient_2mm7e")

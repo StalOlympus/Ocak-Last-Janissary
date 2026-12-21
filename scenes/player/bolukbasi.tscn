@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://ddyol5f8cxmmr"]
+
+[ext_resource type="Script" uid="uid://vdjns0napnjr" path="res://scripts/player/player_controller.gd" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://bli8j20vnxeb5" path="res://assets/models/character/bolukbasi.glb" id="2_model"]
+[ext_resource type="Script" uid="uid://c5asunyta847j" path="res://scripts/core/cel_material_applier.gd" id="3_cel"]
+[ext_resource type="Script" uid="uid://bspo714nb4rgw" path="res://scripts/components/input_component.gd" id="4_input"]
+[ext_resource type="Script" uid="uid://cgwqj6fbw66bq" path="res://scripts/components/movement_component.gd" id="5_move"]
+[ext_resource type="Script" uid="uid://c5a2m5h005gyk" path="res://scripts/components/stepped_animation_component.gd" id="6_anim"]
+[ext_resource type="Script" uid="uid://bfe5jr7y1rfd0" path="res://scripts/components/weapon_loadout_component.gd" id="7_weapons"]
+[ext_resource type="PackedScene" uid="uid://copflyfqjdo2n" path="res://assets/models/weapons/weapon_yatagan.glb" id="8_yatagan"]
+[ext_resource type="PackedScene" uid="uid://qqcepbqo0p2w" path="res://assets/models/weapons/weapon_cyber_musket.glb" id="9_musket"]
+[ext_resource type="Script" uid="uid://d0vupbpk2tr8w" path="res://scripts/components/combat_vfx_component.gd" id="10_vfx"]
+[ext_resource type="Script" uid="uid://c1csd7lvrujgp" path="res://scripts/core/state_machine.gd" id="11_sm"]
+[ext_resource type="Script" uid="uid://nm2mc7xl81uw" path="res://scripts/player/states/idle_state.gd" id="12_idle"]
+[ext_resource type="Script" uid="uid://dlk70j4foangb" path="res://scripts/player/states/run_state.gd" id="13_run"]
+[ext_resource type="Script" uid="uid://dpkhtpfsxg36v" path="res://scripts/player/states/jump_state.gd" id="14_jump"]
+[ext_resource type="Script" uid="uid://duetb8btbcg3g" path="res://scripts/player/states/fall_state.gd" id="15_fall"]
+[ext_resource type="Script" uid="uid://cowxls1kk6yp5" path="res://scripts/player/states/dash_state.gd" id="16_dash"]
+[ext_resource type="Script" uid="uid://mu2mx00gvgq2" path="res://scripts/player/states/attack_state.gd" id="17_attack"]
+[ext_resource type="Script" uid="uid://bqcf5fdl42kg8" path="res://scripts/player/states/parry_state.gd" id="18_parry"]
+[ext_resource type="Script" uid="uid://dslqnhmjsbj2v" path="res://scripts/player/states/musket_state.gd" id="19_musket_state"]
+[ext_resource type="Script" uid="uid://dvstgtuucrffs" path="res://scripts/components/musket_capacitor_component.gd" id="21_mcap"]
+[ext_resource type="Script" uid="uid://cd7103owk16mm" path="res://scripts/components/hitbox_component.gd" id="22_hitbox"]
+[ext_resource type="Script" uid="uid://beg2nsru74bwv" path="res://scripts/components/combat_audio_component.gd" id="23_audio"]
+[ext_resource type="Script" uid="uid://c11rdyyl7x74a" path="res://scripts/components/health_component.gd" id="24_health"]
+[ext_resource type="Script" uid="uid://bdkh0npdn3o14" path="res://scripts/components/hurtbox_component.gd" id="25_hurtbox"]
+[ext_resource type="Script" uid="uid://cyn4e48lqusx4" path="res://scripts/player/states/hurt_state.gd" id="26_hurt"]
+[ext_resource type="Script" uid="uid://b6retpalnearl" path="res://scripts/player/states/death_state.gd" id="27_death"]
+[ext_resource type="Script" uid="uid://cujeq55u20cd7" path="res://scripts/player/states/execute_state.gd" id="28_execute"]
+[ext_resource type="Script" uid="uid://df7c2vub1ccmh" path="res://scripts/player/states/guard_break_state.gd" id="29_guard_break"]
+[ext_resource type="Script" path="res://scripts/player/states/flask_state.gd" id="31_flask"]
+[ext_resource type="Script" uid="uid://d4bctbrxbt1ii" path="res://scripts/components/time_scale_component.gd" id="30_timescale"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hero"]
+radius = 0.34
+height = 1.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_player_hurt"]
+size = Vector3(0.68, 1.75, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_melee"]
+size = Vector3(1.3, 1.4, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_parry"]
+size = Vector3(2.2, 1.7, 1.4)
+
+[node name="Bolukbasi" type="CharacterBody3D" unique_id=1149238202]
+collision_mask = 3
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1197826687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_hero")
+
+[node name="ModelPivot" type="Node3D" parent="." unique_id=204342532]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+
+[node name="BolukbasiModel" parent="ModelPivot" unique_id=337247613 instance=ExtResource("2_model")]
+
+[node name="CelMaterialApplier" type="Node" parent="." unique_id=1163938063]
+script = ExtResource("3_cel")
+target_root = NodePath("../ModelPivot/BolukbasiModel")
+apply_outline = true
+outline_px = 0.85
+outline_color = Color(0.028, 0.035, 0.078, 1)
+shadow_tint = Color(0.16, 0.24, 0.46, 1)
+ambient_floor = 0.28
+shadow_lift = 0.04
+rim_strength = 0.65
+albedo_darken = 1.06
+specular_strength = 0.24
+rim_color = Color(0.61, 0.92, 1, 1)
+ambient_rim_strength = 0.26
+max_emission_energy = 1.2
+texture_lod = 2.8
+light_wrap = 0.55
+
+[node name="InputComponent" type="Node" parent="." unique_id=1190546595]
+script = ExtResource("4_input")
+
+[node name="MovementComponent" type="Node" parent="." unique_id=798965849]
+script = ExtResource("5_move")
+body_path = NodePath("..")
+
+[node name="SteppedAnimationComponent" type="Node" parent="." unique_id=1287083747]
+script = ExtResource("6_anim")
+model_root = NodePath("../ModelPivot/BolukbasiModel")
+step_fps = 15.0
+
+[node name="WeaponLoadoutComponent" type="Node" parent="." unique_id=1574446537]
+script = ExtResource("7_weapons")
+model_root = NodePath("../ModelPivot/BolukbasiModel")
+cel_applier_path = NodePath("../CelMaterialApplier")
+yatagan_scene = ExtResource("8_yatagan")
+musket_scene = ExtResource("9_musket")
+
+[node name="CombatVFXComponent" type="Node3D" parent="." unique_id=181066759]
+script = ExtResource("10_vfx")
+
+[node name="MusketCapacitorComponent" type="Node" parent="." unique_id=1243041344]
+script = ExtResource("21_mcap")
+
+[node name="CombatAudioComponent" type="Node" parent="." unique_id=1089738288]
+script = ExtResource("23_audio")
+
+[node name="TimeScaleComponent" type="Node" parent="." unique_id=1110834666]
+script = ExtResource("30_timescale")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=218092193]
+script = ExtResource("24_health")
+max_hp = 6
+max_posture = 0
+
+[node name="PlayerHurtbox" type="Area3D" parent="." unique_id=1651028380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("25_hurtbox")
+health_path = NodePath("../HealthComponent")
+hurtbox_layer = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerHurtbox" unique_id=727052367]
+shape = SubResource("BoxShape3D_player_hurt")
+
+[node name="MeleeHitbox" type="Area3D" parent="." unique_id=879124330]
+collision_layer = 0
+collision_mask = 16
+monitoring = false
+monitorable = false
+script = ExtResource("22_hitbox")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeleeHitbox" unique_id=180958731]
+shape = SubResource("BoxShape3D_melee")
+
+[node name="ParrySensor" type="Area3D" parent="." unique_id=1476623661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 4
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ParrySensor" unique_id=204561420]
+shape = SubResource("BoxShape3D_parry")
+
+[node name="StateMachine" type="Node" parent="." unique_id=36587498]
+script = ExtResource("11_sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1126331182]
+script = ExtResource("12_idle")
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=1050722516]
+script = ExtResource("13_run")
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=57785893]
+script = ExtResource("14_jump")
+
+[node name="Fall" type="Node" parent="StateMachine" unique_id=1403159272]
+script = ExtResource("15_fall")
+
+[node name="Dash" type="Node" parent="StateMachine" unique_id=1843285244]
+script = ExtResource("16_dash")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=2068649345]
+script = ExtResource("17_attack")
+
+[node name="Parry" type="Node" parent="StateMachine" unique_id=1534893126]
+script = ExtResource("18_parry")
+
+[node name="Musket" type="Node" parent="StateMachine" unique_id=1614405527]
+script = ExtResource("19_musket_state")
+
+[node name="Hurt" type="Node" parent="StateMachine" unique_id=86154668]
+script = ExtResource("26_hurt")
+
+[node name="Death" type="Node" parent="StateMachine" unique_id=1693654308]
+script = ExtResource("27_death")
+
+[node name="Execute" type="Node" parent="StateMachine" unique_id=1375568804]
+script = ExtResource("28_execute")
+
+[node name="GuardBreak" type="Node" parent="StateMachine" unique_id=681800910]
+script = ExtResource("29_guard_break")
+
+[node name="Flask" type="Node" parent="StateMachine"]
+script = ExtResource("31_flask")

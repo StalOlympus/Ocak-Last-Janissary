@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ProPixelizerProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/postprocess/propixelizer_profile.gd" id="1_a44h8"]
+
+[resource]
+script = ExtResource("1_a44h8")
+preset_name = "Neo-Ottoman Crisp"
+color_steps = 32.0

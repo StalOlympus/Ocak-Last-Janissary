@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ProPixelizerProfile" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/propixelizer/Palette_256_lookup.png" id="1_tpvor"]
+[ext_resource type="Script" path="res://scripts/postprocess/propixelizer_profile.gd" id="2_dp2bg"]
+
+[resource]
+script = ExtResource("2_dp2bg")
+preset_name = "ProP Hatch 2x"
+pixel_scale = 2
+dither_pattern = 2
+palette_lut = ExtResource("1_tpvor")
+lut_strength = 0.75

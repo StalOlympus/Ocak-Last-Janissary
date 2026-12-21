@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ArtisticTonemapperProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/postprocess/artistic_tonemapper_profile.gd" id="1_vbaxs"]
+
+[resource]
+script = ExtResource("1_vbaxs")
+preset_name = "Technicolor Bazaar"
+tonemapper_operator = 43
+exposure = 0.04
+vibrance = 0.14
+contrast = 1.04
+toe_strength = 0.06
+highlight_tint = Color(1, 0.88, 0.64, 0.18)
+shadow_tint = Color(0.14, 0.32, 0.5, 0.18)

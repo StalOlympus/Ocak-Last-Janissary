@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ArtisticTonemapperProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/postprocess/artistic_tonemapper_profile.gd" id="1_21vd7"]
+
+[resource]
+script = ExtResource("1_21vd7")
+preset_name = "Cross-Process Neon"
+tonemapper_operator = 41
+exposure = 0.04
+vibrance = 0.12
+contrast = 1.03
+toe_strength = 0.06
